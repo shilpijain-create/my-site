@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" width="300" height="56" role="img" aria-label="CA Shilpi Jain">
+  <title>CA Shilpi Jain — Intl Transaction Advisory</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Source+Sans+3:wght@600;700&amp;display=swap');
+      .v1-bracket  { fill: none; stroke: #9B7928; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+      .v1-mono     { fill: #9B7928; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; }
+      .v1-name     { fill: #191512; font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 2.8px; }
+      .v1-sub      { fill: #9B7928; font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; font-size: 7.5px; font-weight: 700; letter-spacing: 2.4px; }
+      .dark .v1-name { fill: #FAFAF8; }
+    </style>
+  </defs>
+
+  <!-- MARK: open-top rectangle — slightly open at the top, SJ monogram inside -->
+  <polyline class="v1-bracket" points="14,3 3,3 3,53 41,53 41,3 30,3"/>
+  <!-- SJ monogram centred -->
+  <text class="v1-mono" x="22" y="34" text-anchor="middle">SJ</text>
+
+  <!-- thin divider -->
+  <line x1="56" y1="9" x2="56" y2="47" stroke="#DDD4C4" stroke-width="1"/>
+
+  <!-- WORDMARK -->
+  <text class="v1-name" x="66" y="26">CA SHILPI JAIN</text>
+  <text class="v1-sub"  x="66" y="41">FCA · INTL TRANSACTION ADVISORY</text>
+</svg>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Showcase — CA Shilpi Jain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #F0EBE1;
+      padding: 3rem 2rem;
+      color: #191512;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #191512;
+    }
+    .page-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #9B7928;
+      margin-bottom: 3rem;
+    }
+    .logo-section {
+      margin-bottom: 4rem;
+    }
+    .logo-section-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6A5F55;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #DDD4C4;
+    }
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .panel {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .panel-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .panel-light {
+      background: #FAFAF8;
+      border: 1px solid #DDD4C4;
+    }
+    .panel-light .panel-label { color: #9B7928; }
+    .panel-dark  {
+      background: #121009;
+    }
+    .panel-dark .panel-label { color: rgba(201,168,76,0.7); }
+
+    /* Override SVG text colors on dark panels */
+    .panel-dark .v1-name,
+    .panel-dark .v2-name { fill: #FAFAF8 !important; }
+
+    /* Also handle the divider line on dark */
+    .panel-dark line[stroke="#DDD4C4"] { stroke: rgba(255,255,255,0.12) !important; }
+
+    svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+
+    .note {
+      font-size: 0.7rem;
+      color: #6A5F55;
+      margin-top: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* Sizes demo */
+    .sizes-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2.5rem;
+      background: #FAFAF8;
+      border: 1px solid #DDD4C4;
+      margin-top: 1.5rem;
+    }
+    .size-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .size-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9B7928;
+      width: 60px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Logo Options</h1>
+  <p class="page-label">CA Shilpi Jain · Brand Identity</p>
+
+  <!-- LOGO V1 -->
+  <div class="logo-section">
+    <div class="logo-section-title">Logo V1 — Mark + Wordmark (bracket monogram)</div>
+
+    <div class="panels">
+      <div class="panel panel-light">
+        <span class="panel-label">Light Background</span>
+        <!-- LOGO V1 LIGHT -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" width="300" height="56" role="img" aria-label="CA Shilpi Jain">
+          <title>CA Shilpi Jain</title>
+          <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700">SJ</text>
+          <line x1="56" y1="9" x2="56" y2="47" stroke="#DDD4C4" stroke-width="1"/>
+          <text x="66" y="26" fill="#191512" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+          <text x="66" y="41" fill="#9B7928" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+        </svg>
+      </div>
+
+      <div class="panel panel-dark">
+        <span class="panel-label">Dark Background</span>
+        <!-- LOGO V1 DARK -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" width="300" height="56" role="img" aria-label="CA Shilpi Jain">
+          <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700">SJ</text>
+          <line x1="56" y1="9" x2="56" y2="47" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="66" y="26" fill="#FAFAF8" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+          <text x="66" y="41" fill="#C9A84C" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Sizes -->
+    <div class="sizes-row">
+      <p class="panel-label" style="color:#9B7928;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">At different sizes</p>
+      <div class="size-item">
+        <span class="size-label">Nav / 32px</span>
+        <svg viewBox="0 0 300 56" height="32" role="img" aria-label="CA Shilpi Jain">
+          <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700">SJ</text>
+          <line x1="56" y1="9" x2="56" y2="47" stroke="#DDD4C4" stroke-width="1"/>
+          <text x="66" y="26" fill="#191512" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+          <text x="66" y="41" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+        </svg>
+      </div>
+      <div class="size-item">
+        <span class="size-label">Card / 48px</span>
+        <svg viewBox="0 0 300 56" height="48" role="img" aria-label="CA Shilpi Jain">
+          <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700">SJ</text>
+          <line x1="56" y1="9" x2="56" y2="47" stroke="#DDD4C4" stroke-width="1"/>
+          <text x="66" y="26" fill="#191512" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+          <text x="66" y="41" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGO V2 -->
+  <div class="logo-section">
+    <div class="logo-section-title">Logo V2 — Typographic (Playfair italic + rule)</div>
+
+    <div class="panels">
+      <div class="panel panel-light">
+        <span class="panel-label">Light Background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 60" width="248" height="60" role="img" aria-label="CA Shilpi Jain">
+          <title>CA Shilpi Jain</title>
+          <text x="2" y="16" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="4.5">CA · FCA</text>
+          <text x="0" y="50" fill="#191512" font-family="'Playfair Display', Georgia, serif" font-size="33" font-weight="700" font-style="italic">Shilpi Jain</text>
+          <line x1="2" y1="57" x2="192" y2="57" stroke="#9B7928" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="panel panel-dark">
+        <span class="panel-label">Dark Background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 60" width="248" height="60" role="img" aria-label="CA Shilpi Jain">
+          <text x="2" y="16" fill="#C9A84C" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="4.5">CA · FCA</text>
+          <text x="0" y="50" fill="#FAFAF8" font-family="'Playfair Display', Georgia, serif" font-size="33" font-weight="700" font-style="italic">Shilpi Jain</text>
+          <line x1="2" y1="57" x2="192" y2="57" stroke="#9B7928" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Sizes -->
+    <div class="sizes-row">
+      <p class="panel-label" style="color:#9B7928;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;">At different sizes</p>
+      <div class="size-item">
+        <span class="size-label">Nav / 36px</span>
+        <svg viewBox="0 0 248 60" height="36" role="img" aria-label="CA Shilpi Jain">
+          <text x="2" y="16" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="4.5">CA · FCA</text>
+          <text x="0" y="50" fill="#191512" font-family="'Playfair Display', Georgia, serif" font-size="33" font-weight="700" font-style="italic">Shilpi Jain</text>
+          <line x1="2" y1="57" x2="192" y2="57" stroke="#9B7928" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="size-item">
+        <span class="size-label">Card / 56px</span>
+        <svg viewBox="0 0 248 60" height="56" role="img" aria-label="CA Shilpi Jain">
+          <text x="2" y="16" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="4.5">CA · FCA</text>
+          <text x="0" y="50" fill="#191512" font-family="'Playfair Display', Georgia, serif" font-size="33" font-weight="700" font-style="italic">Shilpi Jain</text>
+          <line x1="2" y1="57" x2="192" y2="57" stroke="#9B7928" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">Logo V1 works best in the navigation and formal contexts — the bracket mark is a strong identifier at small sizes.<br>Logo V2 works best as a hero element, on printed materials, and in email signatures where the italic serif has room to breathe.</p>
+
+</body>
+</html>

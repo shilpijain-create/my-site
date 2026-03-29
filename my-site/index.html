@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CA Shilpi Jain &mdash; Indirect Tax Advisory, Hyderabad</title>
+  <meta name="description" content="CA Shilpi Jain, FCA — Partner and Consulting Wing Head at H N A & Co LLP, Hyderabad. 12+ years in indirect taxation. Specialist advisory in GST, Customs, FTP, FEMA, and litigation across Real Estate, Pharma, Manufacturing, Hospitality, and Healthcare.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── WIDGET SYSTEM ───────────────────────── */
+
+    .widget-container {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Launcher cluster */
+    .launcher-cluster {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      align-items: flex-end;
+      transition: opacity 0.18s;
+    }
+    .launcher-cluster.hidden { opacity: 0; pointer-events: none; }
+
+    .launcher-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.68rem 1.2rem 0.68rem 1rem;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .launcher-btn:hover { transform: translateY(-2px); }
+    .launcher-btn svg { flex-shrink: 0; }
+
+    .launcher-chat {
+      background: #9B7928;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(155, 121, 40, 0.4);
+    }
+    .launcher-chat:hover { background: #7d6120; box-shadow: 0 6px 28px rgba(155, 121, 40, 0.5); }
+
+    .launcher-proposal {
+      background: #191512;
+      color: #FAFAF8;
+      box-shadow: 0 4px 20px rgba(25, 21, 18, 0.35);
+    }
+    .launcher-proposal:hover { background: #2e2820; box-shadow: 0 6px 28px rgba(25, 21, 18, 0.45); }
+
+    /* Panels — shared base */
+    .chat-panel, .proposal-panel {
+      position: absolute;
+      bottom: calc(100% + 0.85rem);
+      right: 0;
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      background: #FAFAF8;
+      border: 1px solid #DDD4C4;
+      border-radius: 4px;
+      box-shadow: 0 16px 56px rgba(25, 21, 18, 0.2);
+      overflow: hidden;
+      max-height: calc(100vh - 10rem);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.93) translateY(10px);
+      transform-origin: bottom right;
+      transition: transform 0.22s cubic-bezier(0.4,0,0.2,1), opacity 0.22s, visibility 0s 0.22s;
+    }
+    .chat-panel.open, .proposal-panel.open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: all;
+      transform: scale(1) translateY(0);
+      transition: transform 0.22s cubic-bezier(0.4,0,0.2,1), opacity 0.22s, visibility 0s;
+    }
+
+    /* Panel header */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      background: #191512;
+      flex-shrink: 0;
+    }
+    .proposal-panel .panel-header { border-bottom: 2px solid rgba(155, 121, 40, 0.45); }
+    .panel-header-info { display: flex; align-items: center; gap: 0.7rem; }
+    .panel-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+    .chat-panel .panel-avatar {
+      background: #9B7928;
+      color: #fff;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .proposal-panel .panel-avatar {
+      background: transparent;
+      border: 1.5px solid #9B7928;
+      color: #9B7928;
+    }
+    .panel-header-name { color: #FAFAF8; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; }
+    .panel-header-sub {
+      color: rgba(201, 168, 76, 0.85);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.1rem;
+    }
+    .panel-close {
+      background: none;
+      border: none;
+      color: rgba(250, 250, 248, 0.45);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.2rem 0.3rem;
+      transition: color 0.15s;
+    }
+    .panel-close:hover { color: #FAFAF8; }
+
+    /* Progress bar (proposal only) */
+    .proposal-progress {
+      padding: 0.6rem 1.1rem 0.65rem;
+      background: #F5EFE3;
+      border-bottom: 1px solid #DDD4C4;
+      flex-shrink: 0;
+    }
+    .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
+    .progress-step-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9B7928;
+    }
+    .progress-track { height: 3px; background: #DDD4C4; border-radius: 2px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      background: #9B7928;
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Messages area */
+    .panel-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-height: 190px;
+      max-height: 300px;
+      scroll-behavior: smooth;
+    }
+    .panel-messages::-webkit-scrollbar { width: 4px; }
+    .panel-messages::-webkit-scrollbar-track { background: transparent; }
+    .panel-messages::-webkit-scrollbar-thumb { background: #DDD4C4; border-radius: 2px; }
+
+    .msg-row { display: flex; }
+    .msg-row-bot  { justify-content: flex-start; }
+    .msg-row-user { justify-content: flex-end; }
+
+    .msg-bubble {
+      max-width: 84%;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      border-radius: 3px;
+    }
+    .msg-row-bot  .msg-bubble { background: #F0EBE1; color: #191512; border-bottom-left-radius: 1px; }
+    .msg-row-user .msg-bubble { background: #9B7928; color: #fff; border-bottom-right-radius: 1px; }
+
+    /* Typing indicator */
+    .typing-row { padding: 0.35rem 1.1rem 0; min-height: 1.1rem; flex-shrink: 0; }
+    .typing-dots { display: none; align-items: center; gap: 4px; }
+    .typing-dots.visible { display: flex; }
+    .w-dot {
+      width: 6px; height: 6px;
+      background: #9B7928;
+      border-radius: 50%;
+      animation: wBounce 1.3s infinite;
+      opacity: 0.5;
+    }
+    .w-dot:nth-child(2) { animation-delay: 0.2s; }
+    .w-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes wBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Input area */
+    .panel-input-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid #DDD4C4;
+      flex-shrink: 0;
+      background: #FAFAF8;
+    }
+    .panel-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: #191512;
+      outline: none;
+      min-width: 0;
+    }
+    .panel-input::placeholder { color: #B0A090; }
+    .panel-input:disabled { opacity: 0.5; cursor: not-allowed; }
+    .panel-send {
+      background: none;
+      border: none;
+      padding: 0.25rem;
+      cursor: pointer;
+      color: #9B7928;
+      display: flex;
+      align-items: center;
+      transition: color 0.15s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .panel-send:hover:not(:disabled) { color: #7d6120; transform: translateX(2px); }
+    .panel-send:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    @media (max-width: 480px) {
+      .widget-container { bottom: 1rem; right: 1rem; }
+      .chat-panel, .proposal-panel {
+        width: calc(100vw - 2rem);
+        position: fixed;
+        bottom: 5.5rem;
+        right: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ─────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-logo" aria-label="CA Shilpi Jain — Home">
+      <svg viewBox="0 0 300 56" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+        <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display',Georgia,serif" font-size="19" font-weight="700">SJ</text>
+        <line x1="56" y1="9" x2="56" y2="47" stroke="#DDD4C4" stroke-width="1"/>
+        <text x="66" y="26" fill="currentColor" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+        <text x="66" y="41" fill="#9B7928" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+      </svg>
+    </a>
+
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-cta" id="navCta">Get in Touch</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section class="hero" id="home" aria-label="Introduction">
+    <div class="hero-rule" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">CA Shilpi Jain, FCA &bull; Partner &amp; Consulting Wing Head, H N A &amp; Co LLP &bull; Hyderabad</p>
+
+        <h1>GST. Customs. FTP.<br><em>Handled by a Specialist.</em></h1>
+
+        <p class="hero-sub">When an SCN arrives or a refund stalls, generalist advice is a liability. H N A &amp; Co LLP has practised exclusively in indirect taxation for 35 years &mdash; 26 partners, 16 cities, 300+ professionals. CA Shilpi Jain heads Advisory in Hyderabad. The outcome you need is where this begins.</p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-dark">Discuss Your Matter</a>
+          <a href="#services" class="btn btn-ghost">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-stats" aria-label="Key statistics">
+        <div class="stat">
+          <div class="stat-num">35<sup>+</sup></div>
+          <div class="stat-label">Years of Practice</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">16</div>
+          <div class="stat-label">Cities Across India</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">300<sup>+</sup></div>
+          <div class="stat-label">Professionals</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DISCLAIMER ───────────────────────────── -->
+  <div class="disclaimer" role="note">
+    This website is for informational purposes only. There has been no advertisement, personal communication, solicitation, invitation or inducement of any sort whatsoever to solicit any work through this website, in compliance with The Chartered Accountant Act, 1949.
+  </div>
+
+  <!-- ── ABOUT ─────────────────────────────────── -->
+  <div class="about-bg" id="about">
+    <div class="section grid-2">
+
+      <div class="about-visual reveal">
+        <div class="about-photo" role="img" aria-label="CA Shilpi Jain">
+          <div class="about-photo-mono" aria-hidden="true">SJ</div>
+        </div>
+        <div class="about-frame" aria-hidden="true"></div>
+      </div>
+
+      <div class="about-text">
+        <div class="label reveal">About</div>
+        <h2 class="reveal d1">A Practice Built<br><em>on Conviction.</em></h2>
+        <div class="about-divider reveal d1" aria-hidden="true"></div>
+
+        <div class="reveal d2">
+          <p>CA Shilpi Jain, FCA, is Partner and Consulting Wing Head at H N A &amp; Co LLP, Hyderabad. She qualified as a Chartered Accountant in 2008, first attempt, with a Big 4 background she chose to leave for this field. <strong>She chose indirect taxation not by default, but by interest.</strong> More than 12 years in the subject have followed.</p>
+          <p>That choice has shaped every engagement since: the depth of knowledge brought to a GST advisory, the precision applied to a Customs dispute, the confidence with which an SCN is contested before an adjudicating authority. Her practice spans Real Estate, Hospitality, Pharmaceutical, Manufacturing, and Healthcare sectors.</p>
+          <p>She has co-authored three books on GST, published by TaxSutra, Bharat Law House, and Hiregange Academy. She speaks at ICAI, FICCI FLO, TPF, and JPF. On TaxTMI, she has authored 75+ articles and contributed 2,792 forum replies &mdash; answers that are cited. That is the standard.</p>
+        </div>
+
+        <div class="about-creds reveal d3" aria-label="Credentials">
+          <div class="cred">
+            <div class="cred-num">12<sup>+</sup></div>
+            <div class="cred-label">Years in Indirect Tax</div>
+          </div>
+          <div class="cred">
+            <div class="cred-num">3</div>
+            <div class="cred-label">Books Co-Authored</div>
+          </div>
+          <div class="cred">
+            <div class="cred-num">2,836</div>
+            <div class="cred-label">TaxTMI Contributions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PUBLICATIONS ───────────────────────────── -->
+  <div class="pub-bg" id="publications">
+    <div class="section">
+      <div class="label label-light reveal">Published Works &amp; Speaking</div>
+      <h2 class="reveal d1">Knowledge, <em>Committed to Record.</em></h2>
+
+      <div class="pub-grid">
+        <div>
+          <p class="pub-col-title reveal d2">Books &amp; Articles</p>
+          <ul class="pub-list">
+            <li class="pub-item reveal d2">
+              <span class="pub-roman">I.</span>
+              <div>
+                <div class="pub-title">Practical Guide to GST on Automobile Industry</div>
+                <div class="pub-pub">TaxSutra &amp; Bharat Law House</div>
+              </div>
+            </li>
+            <li class="pub-item reveal d2">
+              <span class="pub-roman">II.</span>
+              <div>
+                <div class="pub-title">New and Simplified Returns under GST</div>
+                <div class="pub-pub">Hiregange Academy</div>
+              </div>
+            </li>
+            <li class="pub-item reveal d2">
+              <span class="pub-roman">III.</span>
+              <div>
+                <div class="pub-title">Practical Guide on New Scheme of Taxation for Real Estate under GST</div>
+                <div class="pub-pub">Contributing Author</div>
+              </div>
+            </li>
+            <li class="pub-item reveal d2">
+              <span class="pub-roman">&#9670;</span>
+              <div>
+                <div class="pub-title">Articles on Indirect Taxation</div>
+                <div class="pub-pub">CENTAX Publications &nbsp;&bull;&nbsp; Chambers of Tax Consultants' Journal</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="pub-col-title reveal d3">Speaking Engagements</p>
+          <ul class="speaking-list">
+            <li class="speaking-item reveal d3">
+              <div class="speaking-venue">ICAI</div>
+              <div class="speaking-text">Speaker on GST at Institute of Chartered Accountants of India programmes and seminars.</div>
+            </li>
+            <li class="speaking-item reveal d3">
+              <div class="speaking-venue">FICCI FLO</div>
+              <div class="speaking-text">Sessions on indirect tax and regulatory compliance for business communities.</div>
+            </li>
+            <li class="speaking-item reveal d3">
+              <div class="speaking-venue">Terapanth Professional Forum</div>
+              <div class="speaking-text">GST and trade regulation topics for professional audiences.</div>
+            </li>
+            <li class="speaking-item reveal d3">
+              <div class="speaking-venue">TaxTMI &amp; Online Platforms</div>
+              <div class="speaking-text">75+ articles authored. 2,792 forum replies. Member since 2018. Answers are cited. That is the standard.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SERVICES ──────────────────────────────── -->
+  <div class="services-bg" id="services">
+    <div class="section">
+      <div class="services-header">
+        <div class="services-header-left">
+          <div class="label reveal">Services</div>
+          <h2 class="reveal d1">The Matters We Handle</h2>
+        </div>
+        <p class="services-note reveal d2">Across six areas of indirect taxation and international trade compliance &mdash; advisory, compliance, and representation. Sectors served include Real Estate, Hospitality, Pharmaceutical, Manufacturing, and Healthcare.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="svc-num">01</div>
+          <h3>GST Advisory &amp; Compliance</h3>
+          <p>ITC disputes, refund rejections, audit observations, compliance gaps, notice responses. Review, compliance setup, refund claims, consultancy, and representation before authorities handled end to end. The client does not manage the process. That is the point.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">Review</span>
+            <span class="svc-tag">Compliance</span>
+            <span class="svc-tag">Refunds</span>
+            <span class="svc-tag">Representation</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal d1">
+          <div class="svc-num">02</div>
+          <h3>Customs Law</h3>
+          <p>Customs duty demands, classification disputes, valuation challenges, seizure matters. Advisory covers both proactive structuring of import-export transactions and reactive representation in disputes. Consequence-heavy area. Early and correct advice changes outcomes materially.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">Advisory</span>
+            <span class="svc-tag">Classification</span>
+            <span class="svc-tag">Disputes</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal d2">
+          <div class="svc-num">03</div>
+          <h3>Foreign Trade Policy</h3>
+          <p>FTP benefits are frequently underutilised or incorrectly claimed, creating both missed opportunity and compliance exposure simultaneously. Advisory maps the correct position across EPCG, advance authorisation, SEZ, EOU, and STPI &mdash; including regularisation of past defaults where necessary.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">EPCG</span>
+            <span class="svc-tag">SEZ / EOU</span>
+            <span class="svc-tag">STPI</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal d1">
+          <div class="svc-num">04</div>
+          <h3>FEMA &amp; International Taxation</h3>
+          <p>She is also proficient in advising clients on matters pertaining to FEMA and International Taxation, offering comprehensive support to help them efficiently navigate these complex areas as needed. Where a business team requires orientation, structured seminars are conducted for that purpose.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">Advisory</span>
+            <span class="svc-tag">Seminars</span>
+            <span class="svc-tag">Compliance</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal d2">
+          <div class="svc-num">05</div>
+          <h3>Litigation &amp; Representation</h3>
+          <p>An SCN is not the end of the matter. It is the beginning of a process that, handled correctly, can be resolved in the client's favour. Representation before adjudicating authorities in Excise, Service Tax, CST, VAT, and GST matters is conducted with precision. The position is stated. The outcome is pursued.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">Excise</span>
+            <span class="svc-tag">Service Tax</span>
+            <span class="svc-tag">GST</span>
+            <span class="svc-tag">VAT / CST</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal d3">
+          <div class="svc-num">06</div>
+          <h3>Indirect Tax Training</h3>
+          <p>A finance team that understands GST makes fewer errors, catches more risks, and asks better questions. Training is conducted for industry professionals and CA firm staff on GST, Customs, and FTP &mdash; current, technical, and applied to what practitioners actually encounter. Not theoretical.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">GST Training</span>
+            <span class="svc-tag">Seminars</span>
+            <span class="svc-tag">Webinars</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXPERIENCE ────────────────────────────── -->
+  <div class="firm-bg" id="experience">
+    <div class="section">
+      <div class="label reveal">Experience</div>
+      <h2 class="reveal d1">A Specialist's Record.<br><em>Institutional Depth.</em></h2>
+
+      <div class="firm-grid">
+        <div>
+          <p class="exp-sub-label reveal d1">CA SHILPI JAIN, FCA</p>
+          <div class="firm-divider reveal d2" aria-hidden="true"></div>
+          <div class="firm-text reveal d2">
+            <p>Partner and Consulting Wing Head, H N A &amp; Co LLP, Hyderabad. Qualified as a Chartered Accountant in 2008, first attempt, with a Big 4 background chosen to leave for this field. FCA designation &mdash; Fellow of the Institute of Chartered Accountants of India.</p>
+            <p>12+ years in indirect taxation. Three books co-authored on GST. 75+ articles published. 2,836 forum contributions on TaxTMI, consistently cited. Sectors advised: Real Estate, Hospitality, Pharmaceutical, Manufacturing, Healthcare.</p>
+          </div>
+          <div class="firm-values reveal d3">
+            <span class="value-pill">Partner, HNA Hyderabad</span>
+            <span class="value-pill">FCA</span>
+            <span class="value-pill">Consulting Wing Head</span>
+            <span class="value-pill">3 Books Co-Authored</span>
+            <span class="value-pill">ICAI Speaker</span>
+            <span class="value-pill">FICCI FLO Speaker</span>
+          </div>
+        </div>
+
+        <div class="reveal d1">
+          <p class="exp-sub-label">H N A &amp; CO LLP</p>
+          <div class="firm-text" style="margin-bottom: 1.5rem; margin-top: 1rem;">
+            <p>Established in 1988 by CA Madhukar N Hiregange in Bengaluru. Not a practice area within a larger firm &mdash; a firm built exclusively on indirect taxation. 26 partners. 300+ professionals. 16 cities. Partners have co-authored 19 books on indirect taxes.</p>
+          </div>
+          <div class="firm-stats-grid">
+            <div class="firm-stat-box">
+              <div class="firm-stat-num">1988</div>
+              <div class="firm-stat-label">Year Established</div>
+            </div>
+            <div class="firm-stat-box">
+              <div class="firm-stat-num">26</div>
+              <div class="firm-stat-label">Partners</div>
+            </div>
+            <div class="firm-stat-box">
+              <div class="firm-stat-num">300<sup>+</sup></div>
+              <div class="firm-stat-label">Professionals</div>
+            </div>
+            <div class="firm-stat-box">
+              <div class="firm-stat-num">16</div>
+              <div class="firm-stat-label">City Offices</div>
+            </div>
+          </div>
+          <div class="cities-grid" aria-label="Office locations">
+            <span class="city">Bengaluru</span>
+            <span class="city">Hyderabad</span>
+            <span class="city">Gurgaon</span>
+            <span class="city">Mumbai</span>
+            <span class="city">Pune</span>
+            <span class="city">Chennai</span>
+            <span class="city">Vizag</span>
+            <span class="city">Kolkata</span>
+            <span class="city">Kochi</span>
+            <span class="city">Ahmedabad</span>
+            <span class="city">Indore</span>
+            <span class="city">Jaipur</span>
+            <span class="city">Raipur</span>
+            <span class="city">Guwahati</span>
+            <span class="city">Vijayawada</span>
+            <span class="city">Coimbatore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA BANNER ─────────────────────────────── -->
+  <div class="cta-banner-bg">
+    <div class="section">
+      <h2 class="reveal">The matter is on your desk.<br><em>The next step is straightforward.</em></h2>
+      <div class="cta-banner-actions reveal d2">
+        <a href="#contact" class="btn btn-white">Discuss Your Matter</a>
+        <a href="mailto:shilpijain@hnaindia.com" class="btn btn-outline-white">Write Directly</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONTACT ────────────────────────────────── -->
+  <div class="contact-bg" id="contact">
+    <div class="section contact-grid">
+
+      <div class="contact-info">
+        <div class="label reveal">Contact</div>
+        <h2 class="reveal d1">Let Us Discuss<br>Your Matter.</h2>
+        <div class="contact-divider reveal d1" aria-hidden="true"></div>
+        <p class="reveal d2">Write with the brief facts: the nature of the matter, the authority or proceeding involved, and the timeline you are working within. A direct response follows. No obligation. No intake process.</p>
+
+        <div class="contact-details reveal d3">
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:shilpijain@hnaindia.com">shilpijain@hnaindia.com</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value"><a href="tel:+919100772318">+91 91007 72318</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value"><a href="https://wa.me/919100772318" target="_blank" rel="noopener noreferrer">+91 91007 72318</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value"><a href="https://www.linkedin.com/in/ca-shilpi-jain-04b72219/" target="_blank" rel="noopener noreferrer">ca-shilpi-jain</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">Office</div>
+            <div class="contact-item-value">H N A &amp; Co LLP, Hyderabad</div>
+          </div>
+          <div>
+            <div class="contact-item-label">Firm Website</div>
+            <div class="contact-item-value"><a href="https://hnallp.com" target="_blank" rel="noopener noreferrer">hnallp.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal d1" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Full Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Your name" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="f-company">Company / Firm</label>
+            <input type="text" id="f-company" name="company" placeholder="Organisation name" autocomplete="organization">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" placeholder="your@email.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-service">Area of Inquiry</label>
+          <select id="f-service" name="service">
+            <option value="">Select a service</option>
+            <option value="gst">GST Advisory &amp; Compliance</option>
+            <option value="customs">Customs Law</option>
+            <option value="ftp">Foreign Trade Policy</option>
+            <option value="fema">FEMA &amp; International Taxation</option>
+            <option value="litigation">Litigation &amp; Representation</option>
+            <option value="training">Indirect Tax Training</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-message">Brief Description of Matter</label>
+          <textarea id="f-message" name="message" placeholder="Describe your matter briefly..."></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-dark form-submit">Submit Inquiry</button>
+          <p class="form-note" style="margin-top: 0.75rem;">Every inquiry is treated in confidence.</p>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="#home" class="footer-logo" aria-label="CA Shilpi Jain — Home">
+        <svg viewBox="0 0 300 56" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <polyline points="14,3 3,3 3,53 41,53 41,3 30,3" fill="none" stroke="#9B7928" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <text x="22" y="34" text-anchor="middle" fill="#9B7928" font-family="'Playfair Display',Georgia,serif" font-size="19" font-weight="700">SJ</text>
+          <line x1="56" y1="9" x2="56" y2="47" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <text x="66" y="26" fill="#FAFAF8" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.8">CA SHILPI JAIN</text>
+          <text x="66" y="41" fill="#C9A84C" font-family="'Source Sans 3','Helvetica Neue',Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4">FCA · INTL TRANSACTION ADVISORY</text>
+        </svg>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">This website is for informational purposes only. There has been no advertisement, personal communication, solicitation, invitation or inducement of any sort whatsoever from us to solicit any work through this website. The information provided on this website is solely available at your request for informational purposes only and should not be interpreted as soliciting or advisement. We are not liable for any consequence of any action taken by the user relying on material on this website. In cases where the user has any legal issues, he/she/they must seek independent legal advice. In compliance with The Chartered Accountant Act, 1949.</p>
+      <p class="footer-copy">&copy; 2025 H N A &amp; Co LLP. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ── JS ────────────────────────────────────── -->
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('nav');
+    const navCta = document.getElementById('navCta');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 70);
+    }, { passive: true });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Contact form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('.form-submit');
+      btn.textContent = 'Inquiry Submitted';
+      btn.disabled = true;
+      btn.style.background = 'var(--gold)';
+      btn.style.borderColor = 'var(--gold)';
+    });
+  </script>
+
+
+  <!-- ── WIDGETS ─────────────────────────────── -->
+  <div class="widget-container" id="widgetContainer">
+
+    <!-- Launcher buttons -->
+    <div class="launcher-cluster" id="launcherCluster">
+      <button class="launcher-btn launcher-chat" id="launcherChat" aria-label="Open Q&amp;A chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Ask me anything
+      </button>
+      <button class="launcher-btn launcher-proposal" id="launcherProposal" aria-label="Start proposal intake">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Get Proposal
+      </button>
+    </div>
+
+    <!-- Q&A Chat Panel -->
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with CA Shilpi Jain" aria-hidden="true">
+      <div class="panel-header">
+        <div class="panel-header-info">
+          <div class="panel-avatar" aria-hidden="true">SJ</div>
+          <div>
+            <div class="panel-header-name">CA Shilpi Jain, FCA</div>
+            <div class="panel-header-sub">Indirect Tax Specialist</div>
+          </div>
+        </div>
+        <button class="panel-close" id="chatClose" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="panel-messages" id="chatMessages" aria-live="polite">
+        <div class="msg-row msg-row-bot">
+          <div class="msg-bubble">Hello. I can answer questions about indirect tax advisory, GST, Customs, FTP, or how CA Shilpi Jain works with clients. What would you like to know?</div>
+        </div>
+      </div>
+      <div class="typing-row">
+        <div class="typing-dots" id="chatTyping">
+          <div class="w-dot"></div><div class="w-dot"></div><div class="w-dot"></div>
+        </div>
+      </div>
+      <div class="panel-input-area">
+        <input type="text" id="chatInput" class="panel-input" placeholder="Type your question..." autocomplete="off" maxlength="600" aria-label="Your message">
+        <button id="chatSend" class="panel-send" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Proposal Panel -->
+    <div class="proposal-panel" id="proposalPanel" role="dialog" aria-label="Get a Proposal" aria-hidden="true">
+      <div class="panel-header">
+        <div class="panel-header-info">
+          <div class="panel-avatar" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <div class="panel-header-name">Get a Proposal</div>
+            <div class="panel-header-sub">CA Shilpi Jain, FCA</div>
+          </div>
+        </div>
+        <button class="panel-close" id="proposalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="proposal-progress">
+        <div class="progress-meta">
+          <span class="progress-step-label" id="progressStepLabel">Starting&hellip;</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="panel-messages" id="proposalMessages" aria-live="polite"></div>
+      <div class="typing-row">
+        <div class="typing-dots" id="proposalTyping">
+          <div class="w-dot"></div><div class="w-dot"></div><div class="w-dot"></div>
+        </div>
+      </div>
+      <div class="panel-input-area">
+        <input type="text" id="proposalInput" class="panel-input" placeholder="Type your reply..." autocomplete="off" maxlength="600" aria-label="Your reply">
+        <button id="proposalSend" class="panel-send" aria-label="Send reply">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- REMOVED: old chat-toggle button below; replaced above by launcher-cluster -->
+    <button class="chat-toggle" id="chatToggle" aria-label="Open chat assistant" aria-expanded="false" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span id="chatToggleLabel">Ask me anything</span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with CA Shilpi Jain" aria-hidden="true">
+
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-avatar" aria-hidden="true">SJ</div>
+          <div>
+            <div class="chat-header-name">CA Shilpi Jain, FCA</div>
+            <div class="chat-header-sub">Indirect Tax Specialist</div>
+          </div>
+        </div>
+        <button class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-atomic="false">
+        <div class="chat-msg chat-msg-bot">
+          <div class="chat-msg-bubble">Hello. I can answer questions about indirect tax advisory, GST, Customs, FTP, or how CA Shilpi Jain works with clients. What would you like to know?</div>
+        </div>
+      </div>
+
+      <div class="chat-typing-row">
+        <div class="chat-typing" id="chatTyping" aria-hidden="true">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          class="chat-input"
+          placeholder="Type your question..."
+          autocomplete="off"
+          maxlength="600"
+          aria-label="Your message"
+        >
+        <button class="chat-send" id="chatSend" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ── Elements ── */
+      var launcherCluster  = document.getElementById('launcherCluster');
+      var launcherChat     = document.getElementById('launcherChat');
+      var launcherProposal = document.getElementById('launcherProposal');
+
+      var chatPanel  = document.getElementById('chatPanel');
+      var chatClose  = document.getElementById('chatClose');
+      var chatMsgs   = document.getElementById('chatMessages');
+      var chatTyping = document.getElementById('chatTyping');
+      var chatInput  = document.getElementById('chatInput');
+      var chatSend   = document.getElementById('chatSend');
+
+      var propPanel  = document.getElementById('proposalPanel');
+      var propClose  = document.getElementById('proposalClose');
+      var propMsgs   = document.getElementById('proposalMessages');
+      var propTyping = document.getElementById('proposalTyping');
+      var propInput  = document.getElementById('proposalInput');
+      var propSend   = document.getElementById('proposalSend');
+      var progFill   = document.getElementById('progressFill');
+      var progLabel  = document.getElementById('progressStepLabel');
+
+      /* ── State ── */
+      var chatHistory = [];
+      var propHistory = [];
+      var chatBusy    = false;
+      var propBusy    = false;
+      var propStarted = false;
+
+      /* ── Shared helpers ── */
+      function scrollBottom(el) { el.scrollTop = el.scrollHeight; }
+
+      function appendMsg(container, role, text) {
+        var row    = document.createElement('div');
+        row.className = 'msg-row msg-row-' + (role === 'user' ? 'user' : 'bot');
+        var bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        container.appendChild(row);
+        scrollBottom(container);
+      }
+
+      function setBusy(typingEl, inputEl, sendEl, on) {
+        typingEl.classList.toggle('visible', on);
+        inputEl.disabled = on;
+        sendEl.disabled  = on;
+      }
+
+      function callAPI(messages, cb) {
+        fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: messages }),
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { cb(null, d); })
+        .catch(function (e) { cb(e, null); });
+      }
+
+      /* ── Launcher visibility ── */
+      function hideLaunchers() { launcherCluster.classList.add('hidden'); }
+      function showLaunchers()  { launcherCluster.classList.remove('hidden'); }
+
+      /* ──────────── Q&A CHAT ──────────── */
+      function openChat() {
+        hideLaunchers();
+        chatPanel.classList.add('open');
+        chatPanel.setAttribute('aria-hidden', 'false');
+        chatInput.focus();
+      }
+      function closeChat() {
+        chatPanel.classList.remove('open');
+        chatPanel.setAttribute('aria-hidden', 'true');
+        showLaunchers();
+      }
+
+      launcherChat.addEventListener('click', openChat);
+      chatClose.addEventListener('click', closeChat);
+
+      function sendChat() {
+        var text = chatInput.value.trim();
+        if (!text || chatBusy) return;
+        chatInput.value = '';
+        appendMsg(chatMsgs, 'user', text);
+        chatHistory.push({ role: 'user', content: text });
+        chatBusy = true;
+        setBusy(chatTyping, chatInput, chatSend, true);
+        scrollBottom(chatMsgs);
+
+        callAPI(chatHistory, function (err, data) {
+          chatBusy = false;
+          setBusy(chatTyping, chatInput, chatSend, false);
+          if (err || data.error) {
+            appendMsg(chatMsgs, 'bot', 'I am unable to respond at the moment. Please reach out directly — shilpijain@hnaindia.com or +91 91007 72318.');
+          } else {
+            chatHistory.push({ role: 'assistant', content: data.reply });
+            appendMsg(chatMsgs, 'bot', data.reply);
+          }
+          chatInput.focus();
+        });
+      }
+
+      chatSend.addEventListener('click', sendChat);
+      chatInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+      });
+
+      /* ──────────── PROPOSAL ──────────── */
+      function setProgress(step) {
+        progFill.style.width = Math.round((step / 6) * 100) + '%';
+        progLabel.textContent = 'Step ' + step + ' of 6';
+      }
+
+      function openProposal() {
+        hideLaunchers();
+        propPanel.classList.add('open');
+        propPanel.setAttribute('aria-hidden', 'false');
+        if (!propStarted) {
+          propStarted = true;
+          startIntake();
+        } else {
+          if (!propInput.disabled) propInput.focus();
+        }
+      }
+      function closeProposal() {
+        propPanel.classList.remove('open');
+        propPanel.setAttribute('aria-hidden', 'true');
+        showLaunchers();
+      }
+
+      launcherProposal.addEventListener('click', openProposal);
+      propClose.addEventListener('click', closeProposal);
+
+      function handlePropData(data) {
+        if (data.intake_step) setProgress(data.intake_step);
+        propHistory.push({ role: 'assistant', content: data.reply });
+        appendMsg(propMsgs, 'bot', data.reply);
+
+        if (data.intake_complete) {
+          progFill.style.width = '100%';
+          progLabel.textContent = 'Complete';
+          propInput.disabled = true;
+          propSend.disabled  = true;
+          propInput.placeholder = 'Proposal request sent';
+          fetch('/api/generate-proposal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              intake_data: data.intake_data || {},
+              conversation: propHistory,
+            }),
+          }).catch(function () {});
+        }
+      }
+
+      function startIntake() {
+        propHistory.push({ role: 'user', content: "I'd like to get a proposal." });
+        propBusy = true;
+        setBusy(propTyping, propInput, propSend, true);
+        callAPI(propHistory, function (err, data) {
+          propBusy = false;
+          setBusy(propTyping, propInput, propSend, false);
+          if (err || data.error) {
+            appendMsg(propMsgs, 'bot', 'I apologise — there was an issue starting the intake. Please contact shilpijain@hnaindia.com directly.');
+            return;
+          }
+          handlePropData(data);
+          if (!propInput.disabled) propInput.focus();
+        });
+      }
+
+      function sendProposal() {
+        var text = propInput.value.trim();
+        if (!text || propBusy) return;
+        propInput.value = '';
+        appendMsg(propMsgs, 'user', text);
+        propHistory.push({ role: 'user', content: text });
+        propBusy = true;
+        setBusy(propTyping, propInput, propSend, true);
+        scrollBottom(propMsgs);
+        callAPI(propHistory, function (err, data) {
+          propBusy = false;
+          setBusy(propTyping, propInput, propSend, false);
+          if (err || data.error) {
+            appendMsg(propMsgs, 'bot', 'I apologise — there was an issue. Please contact shilpijain@hnaindia.com directly.');
+          } else {
+            handlePropData(data);
+          }
+          if (!propInput.disabled) propInput.focus();
+        });
+      }
+
+      propSend.addEventListener('click', sendProposal);
+      propInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendProposal(); }
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
